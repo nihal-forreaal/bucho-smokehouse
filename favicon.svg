@@ -1,37 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
-  <!-- Rounded Obsidian Base -->
-  <rect width="32" height="32" rx="8" fill="#111113"/>
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+  <!-- Rounded Obsidian Base with Hairline Border -->
+  <rect width="32" height="32" rx="8" fill="#121215"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.5"/>
 
-  <!-- High-Contrast Monogram B -->
-  <path fill="#FAFAFA" fill-rule="evenodd" clip-rule="evenodd" d="
-    M8 6.5
-    C8 5.67 8.67 5 9.5 5
-    H17.5
-    C21.64 5 25 7.91 25 11.5
-    C25 13.57 23.8 15.38 21.9 16.38
-    C24.3 17.38 26 19.68 26 22.5
-    C26 26.64 22.14 30 17.5 30
-    H9.5
-    C8.67 30 8 29.33 8 28.5
-    V6.5
-    Z
-    M12.5 9
-    V14.5
-    H17.2
-    C19.1 14.5 20.7 13.16 20.7 11.5
-    C20.7 9.84 19.1 9 17.2 9
-    H12.5
-    Z
-    M12.5 18
-    V26
-    H17.5
-    C19.98 26 22 24.43 22 22.5
-    C22 20.57 19.98 18 17.5 18
-    H12.5
-    Z
-  "/>
+  <!-- Architectural Hardwood Flame (#FAFAFA) -->
+  <path d="M16 5.5 C16 5.5 9.5 12.5 9.5 18.5 C9.5 23.2 12.4 26.5 16 26.5 C19.6 26.5 22.5 23.2 22.5 18.5 C22.5 13 18 8 18 8 C18 8 20.2 12 18.2 15 C17.6 13 16 5.5 16 5.5 Z" fill="#FAFAFA"/>
 
-  <!-- Ember Flame in Lower Hearth Chamber -->
-  <path d="M16 25 C14.6 25 13.5 23.8 13.5 22.5 C13.5 21 15.6 19 16 18.5 C16.4 19 18.5 21 18.5 22.5 C18.5 23.8 17.4 25 16 25 Z" fill="#EA580C"/>
+  <!-- Glowing Wood-Fire Hearth Ember Core (#EA580C) -->
+  <path d="M16 15.5 C13.8 18.2 13.5 20.8 13.5 22 C13.5 24.2 14.6 25.2 16 25.2 C17.4 25.2 18.5 24.2 18.5 22 C18.5 20 16 15.5 16 15.5 Z" fill="#EA580C"/>
 </svg>

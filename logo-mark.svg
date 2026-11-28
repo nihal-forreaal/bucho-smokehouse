@@ -1,44 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- Obsidian Squircle Base -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#111113" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5"/>
+  <!-- Rounded Obsidian Base with Hairline Border -->
+  <rect width="64" height="64" rx="16" fill="#121215"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="rgba(255, 255, 255, 0.16)" stroke-width="2"/>
 
-  <!-- Subtle Inner Depth Glow -->
+  <!-- Subtle Inner Hearth Warmth -->
   <radialGradient id="hearthGlow" cx="50%" cy="65%" r="45%">
-    <stop offset="0%" stop-color="#ea580c" stop-opacity="0.22"/>
-    <stop offset="100%" stop-color="#111113" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#EA580C" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#121215" stop-opacity="0"/>
   </radialGradient>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#hearthGlow)"/>
+  <rect width="64" height="64" rx="16" fill="url(#hearthGlow)"/>
 
-  <!-- Solid Monogram B with Dual Hearth Cutouts -->
-  <!-- Main B Shape (Pristine White #FAFAFA) -->
-  <path fill="#FAFAFA" fill-rule="evenodd" clip-rule="evenodd" d="
-    M16 14
-    C16 12.8954 16.8954 12 18 12
-    H33
-    C39.6274 12 45 16.4772 45 22
-    C45 25.4379 42.9234 28.4552 39.7719 30.1706
-    C43.8341 31.8795 46.5 35.6318 46.5 40
-    C46.5 46.6274 40.5051 52 33 52
-    H18
-    C16.8954 52 16 51.1046 16 50
-    V14
-    Z
-    M23 18
-    V28
-    H32.5
-    C35.5376 28 38 25.3137 38 22
-    C38 18.6863 35.5376 18 32.5 18
-    H23
-    Z
-    M23 34
-    V46
-    H33
-    C36.866 46 40 43.3137 40 40
-    C40 36.6863 36.866 34 33 34
-    H23
-    Z
-  "/>
+  <!-- Architectural Hardwood Flame (#FAFAFA) -->
+  <path d="M32 11 C32 11 19 25 19 37 C19 46.4 24.8 53 32 53 C39.2 53 45 46.4 45 37 C45 26 36 16 36 16 C36 16 40.4 24 36.4 30 C35.2 26 32 11 32 11 Z" fill="#FAFAFA"/>
 
-  <!-- Hardwood Ember Flame Accent in Lower Chamber -->
-  <path d="M30.5 44 C28.5 44 27 42.4 27 40.5 C27 38.2 30 35.5 30.5 35 C31 35.5 34 38.2 34 40.5 C34 42.4 32.5 44 30.5 44 Z" fill="#EA580C"/>
+  <!-- Glowing Wood-Fire Hearth Ember Core (#EA580C) -->
+  <path d="M32 31 C27.6 36.4 27 41.6 27 44 C27 48.4 29.2 50.4 32 50.4 C34.8 50.4 37 48.4 37 44 C37 40 32 31 32 31 Z" fill="#EA580C"/>
 </svg>
