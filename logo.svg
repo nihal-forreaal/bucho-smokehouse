@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" fill="none">
+  <!-- Brand Mark Icon (36x36 at x=10, y=10) -->
+  <g transform="translate(10, 10)">
+    <rect width="36" height="36" rx="9" fill="#111113"/>
+    <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.5"/>
+
+    <!-- High-Contrast Monogram B -->
+    <path fill="#FAFAFA" fill-rule="evenodd" clip-rule="evenodd" d="
+      M9 7.5
+      C9 6.67 9.67 6 10.5 6
+      H19.5
+      C23.64 6 27 8.91 27 12.5
+      C27 14.57 25.8 16.38 23.9 17.38
+      C26.3 18.38 28 20.68 28 23.5
+      C28 27.64 24.14 31 19.5 31
+      H10.5
+      C9.67 31 9 30.33 9 29.5
+      V7.5
+      Z
+      M14 10
+      V15.5
+      H19.2
+      C21.1 15.5 22.7 14.16 22.7 12.5
+      C22.7 10.84 21.1 10 19.2 10
+      H14
+      Z
+      M14 19
+      V27
+      H19.5
+      C21.98 27 24 25.43 24 23.5
+      C24 21.57 21.98 19 19.5 19
+      H14
+      Z
+    "/>
+
+    <!-- Ember Flame Notch -->
+    <path d="M18 26 C16.6 26 15.5 24.8 15.5 23.5 C15.5 22 17.6 20 18 19.5 C18.4 20 20.5 22 20.5 23.5 C20.5 24.8 19.4 26 18 26 Z" fill="#EA580C"/>
+  </g>
+
+  <!-- Typography: BUCHO -->
+  <text x="58" y="36" font-family="'Outfit', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.04em" fill="#FAFAFA">BUCHO</text>
+
+  <!-- Divider -->
+  <text x="145" y="34" font-family="'Inter', sans-serif" font-size="16" fill="rgba(255, 255, 255, 0.2)">/</text>
+
+  <!-- City -->
+  <text x="156" y="34" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#A1A1AA">Kozhikode</text>
+</svg>
