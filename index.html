@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>BUCHO — Wood-Fired Smokehouse | Kozhikode Beach</title>
   <meta name="description" content="14-hour oak and fruitwood smoked beef brisket, cheek meat, pulled beef sandwiches, and comfort plates at Beach Road, Vellayil, Kozhikode.">
 
@@ -126,6 +126,9 @@
           <img
             src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop"
             alt="Slow-smoked beef brisket platter served at BUCHO Kozhikode"
+            fetchpriority="high"
+            width="1200"
+            height="900"
           >
         </div>
       </div>
@@ -141,6 +144,9 @@
             src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1000&auto=format&fit=crop"
             alt="Charcoal and wood-fired barbecue grilling at BUCHO"
             loading="lazy"
+            decoding="async"
+            width="1000"
+            height="750"
           >
         </div>
       </div>
@@ -178,7 +184,43 @@
           <p class="eyebrow">The Menu</p>
           <h2 class="section-title">Smoked Cuts &amp; House Plates</h2>
         </div>
-        <span class="catalog-count" id="menuCount">12 dishes</span>
+        <div class="catalog-controls">
+          <span class="catalog-count" id="menuCount">12 dishes</span>
+          <div class="sort-dropdown-wrap" id="menuSortWrap">
+            <button class="sort-trigger" id="sortTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="sortLabel">Sort: Featured</span>
+              <svg class="sort-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sort-menu" id="sortMenu" role="listbox" aria-label="Sort dishes">
+              <button class="sort-option is-selected" data-sort="featured" type="button" role="option" aria-selected="true">
+                <span>Featured</span>
+                <svg class="sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <button class="sort-option" data-sort="price-asc" type="button" role="option" aria-selected="false">
+                <span>Price: Low to High</span>
+                <svg class="sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <button class="sort-option" data-sort="price-desc" type="button" role="option" aria-selected="false">
+                <span>Price: High to Low</span>
+                <svg class="sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <button class="sort-option" data-sort="name-asc" type="button" role="option" aria-selected="false">
+                <span>Name: A–Z</span>
+                <svg class="sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="filter-bar reveal">

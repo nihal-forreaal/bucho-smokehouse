@@ -132,12 +132,36 @@ function initMenu() {
   const menuGrid = document.getElementById('menuGrid');
   const menuCount = document.getElementById('menuCount');
   const tabs = document.querySelectorAll('.tab-btn');
+  const sortWrap = document.getElementById('menuSortWrap');
+  const sortTrigger = document.getElementById('sortTrigger');
+  const sortMenu = document.getElementById('sortMenu');
+  const sortLabel = document.getElementById('sortLabel');
+  const sortOptions = document.querySelectorAll('.sort-option');
   if (!menuGrid) return;
 
-  function render(category = 'all') {
-    const filtered = category === 'all'
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter(item => item.category === category);
+  let currentCategory = 'all';
+  let currentSort = 'featured';
+
+  const sortDisplayNames = {
+    'featured': 'Sort: Featured',
+    'price-asc': 'Sort: Price: Low to High',
+    'price-desc': 'Sort: Price: High to Low',
+    'name-asc': 'Sort: Name: A–Z'
+  };
+
+  function render() {
+    let filtered = currentCategory === 'all'
+      ? [...MENU_ITEMS]
+      : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+    // Apply active sort order
+    if (currentSort === 'price-asc') {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (currentSort === 'price-desc') {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (currentSort === 'name-asc') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    }
 
     if (menuCount) {
       menuCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}`;
@@ -146,7 +170,7 @@ function initMenu() {
     menuGrid.innerHTML = filtered.map((item, index) => `
       <article class="menu-card" data-category="${item.category}" style="--i: ${index};">
         <div class="card-media">
-          <img src="${item.image}" alt="${item.name}">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <span class="card-category-label">${item.categoryLabel}</span>
@@ -160,6 +184,7 @@ function initMenu() {
     `).join('');
   }
 
+  // Category tab listeners
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => {
@@ -168,11 +193,62 @@ function initMenu() {
       });
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
-      render(tab.dataset.category);
+      currentCategory = tab.dataset.category;
+      render();
     });
   });
 
-  render('all');
+  // Sort dropdown listeners
+  if (sortTrigger && sortMenu && sortWrap) {
+    function toggleSortMenu(open) {
+      const willOpen = open !== undefined ? open : !sortWrap.classList.contains('is-open');
+      sortWrap.classList.toggle('is-open', willOpen);
+      sortTrigger.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    sortTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSortMenu();
+    });
+
+    sortOptions.forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sortVal = opt.dataset.sort;
+        currentSort = sortVal;
+
+        sortOptions.forEach(o => {
+          const isSelected = o === opt;
+          o.classList.toggle('is-selected', isSelected);
+          o.setAttribute('aria-selected', String(isSelected));
+        });
+
+        if (sortLabel) {
+          sortLabel.textContent = sortDisplayNames[sortVal] || `Sort: ${sortVal}`;
+        }
+
+        render();
+        toggleSortMenu(false);
+      });
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!sortWrap.contains(e.target)) {
+        toggleSortMenu(false);
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sortWrap.classList.contains('is-open')) {
+        toggleSortMenu(false);
+        sortTrigger.focus();
+      }
+    });
+  }
+
+  render();
 }
 
 /* ==========================================================================
@@ -294,7 +370,8 @@ function initNavigation() {
   const links = document.getElementById('navLinks');
 
   if (toggle && links) {
-    toggle.addEventListener('click', () => {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
@@ -304,6 +381,20 @@ function initNavigation() {
         links.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (links.classList.contains('open') && !e.target.closest('#navbar')) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
