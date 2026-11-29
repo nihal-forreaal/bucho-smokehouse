@@ -16,7 +16,7 @@ Designed with a restrained, clinical aesthetic inspired by **Exor** (`#09090b` o
 - **Magnetic Cursor Physics**: 60fps subtle magnetic pull (`±6px`) on desktop buttons, pill tabs, and brand marks via `requestAnimationFrame`.
 - **Accessible Table Reservation Form**: Custom keyboard-navigable listbox dropdowns for party size and time slots, dispatching formatted booking requests directly to BUCHO's WhatsApp desk (`+91 88485 74077`).
 - **Dynamic Sticky Header Compression**: Compresses from 68px to 58px on scroll with heightened backdrop blur (`blur(18px)`) and shadow depth.
-- **Bespoke Vector Brand Mark & Favicon**: Custom Monogram "B" Hearth Badge with hardwood ember flame notch in SVG format for razor-sharp rendering on all devices.
+- **Bespoke Vector Brand Mark & Favicon**: Custom Wood Smoker "B" barrel grill brandmark on deep smoked crimson base in scalable SVG format for razor-sharp rendering across all resolutions and devices.
 - **SEO & Schema.org Ready**: Embedded `Restaurant` JSON-LD structured data, Open Graph meta tags, and 100% responsive layout across mobile and desktop.
 
 ---
